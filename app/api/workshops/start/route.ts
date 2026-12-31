@@ -3,7 +3,7 @@ import { startWorkshopSchema } from "@/lib/schemas/workshop";
 import { startWorkshopFromCard } from "@/lib/workshop";
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = startWorkshopSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(

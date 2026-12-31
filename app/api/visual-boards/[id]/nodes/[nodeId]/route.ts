@@ -10,7 +10,7 @@ type Params = { params: Promise<{ id: string; nodeId: string }> };
 
 export async function PATCH(request: NextRequest, { params }: Params) {
   const { id, nodeId } = await params;
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = updateVisualNodeSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(

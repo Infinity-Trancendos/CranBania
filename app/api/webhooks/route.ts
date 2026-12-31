@@ -10,7 +10,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = webhookRegisterSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
