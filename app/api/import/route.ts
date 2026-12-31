@@ -4,7 +4,7 @@ import { importWorkspace } from "@/lib/export";
 import type { WorkspaceExport } from "@/lib/types";
 
 const schema = z.object({
-  data: z.record(z.unknown()),
+  data: z.record(z.string(), z.unknown()),
   mode: z.enum(["merge", "replace"]).optional(),
 });
 
