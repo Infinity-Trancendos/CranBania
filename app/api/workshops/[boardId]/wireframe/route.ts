@@ -7,7 +7,7 @@ type Params = { params: Promise<{ boardId: string }> };
 
 export async function POST(request: NextRequest, { params }: Params) {
   const { boardId } = await params;
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = populateWireframeSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(

@@ -4,7 +4,7 @@ import { runWorkshopForCard } from "@/lib/workshop";
 import type { WireframeComponentSpec } from "@/lib/wireframe";
 
 export async function POST(request: NextRequest) {
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = runWorkshopSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(

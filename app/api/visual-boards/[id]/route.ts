@@ -22,7 +22,10 @@ export async function GET(_request: NextRequest, { params }: Params) {
 
 export async function PATCH(request: NextRequest, { params }: Params) {
   const { id } = await params;
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Expected a JSON body" }, { status: 400 });
+  }
 
   if (body.nodes && body.edges) {
     const canvas = replaceCanvasSchema.safeParse(body);

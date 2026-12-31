@@ -16,7 +16,10 @@ export async function POST(request: NextRequest, { params }: Params) {
   const board = await getVisualBoard(id);
   if (!board) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Expected a JSON body" }, { status: 400 });
+  }
   const mode = body.mode === "merge" ? "merge" : "replace";
   let imported;
   try {

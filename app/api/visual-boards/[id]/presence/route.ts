@@ -24,7 +24,7 @@ export async function GET(_request: NextRequest, { params }: Params) {
 
 export async function PATCH(request: NextRequest, { params }: Params) {
   const { id } = await params;
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = presenceSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
